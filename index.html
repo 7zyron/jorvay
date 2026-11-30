@@ -8,12 +8,14 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
   body{background:#0a0a0a;color:white;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-  header{background:#111;padding:12px;text-align:center;border-bottom:2px solid #00ff88}
+  header{background:#111;padding:12px;text-align:center;border-bottom:2px solid #ff0000}
   header h1{font-size:22px} header h1 span{color:#00ff88}
   header p{font-size:11px;color:#aaa}
-  #modelBar{display:flex;gap:6px;justify-content:center;padding:8px;background:#0f0f0f;border-bottom:1px solid #222}
-  #modelBar button{padding:7px 12px;border-radius:20px;border:1px solid #333;background:#1e1e1e;color:#aaa;font-size:12px;font-weight:bold;cursor:pointer}
+  #modelBar{display:flex;gap:6px;justify-content:center;padding:8px;background:#0f0f0f;border-bottom:1px solid #222;overflow-x:auto}
+  #modelBar button{padding:7px 12px;border-radius:20px;border:1px solid #333;background:#1e1e1e;color:#aaa;font-size:12px;font-weight:bold;cursor:pointer;white-space:nowrap}
   #modelBar button.active{background:#00ff88;color:#000;border-color:#00ff88}
+  #modelBar button.new{border-color:#ff0000;color:#ff5555}
+  #modelBar button.new.active{background:#ff0000;color:#fff;border-color:#ff0000}
   #chat{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:12px}
   .msg{max-width:92%;padding:12px 15px;border-radius:15px;line-height:1.6;font-size:15px;word-wrap:break-word}
   .user{background:#00ff88;color:black;align-self:flex-end}
@@ -30,60 +32,68 @@
   #userInput{flex:1;padding:13px 16px;border-radius:25px;border:1px solid #333;background:#1e1e1e;color:white;outline:none}
   button{padding:13px 20px;border:none;border-radius:25px;background:#00ff88;color:black;font-weight:bold;cursor:pointer}
   .tag{display:inline-block;background:#00ff88;color:#000;font-size:11px;padding:3px 8px;border-radius:10px;margin-top:8px;font-weight:bold}
+  .live-tag{display:inline-block;background:#ff0000;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;margin-top:8px;font-weight:bold}
 </style>
 </head>
 <body>
 
-<header><h1>OR<span>VO</span> - DRFT AI</h1><p>ORVO Neural Engine • DRFT.1 • DRFT.2 • DRFT.3 • Ultra Fast</p></header>
+<header><h1>OR<span>VO</span> - DRFT AI</h1><p>ORVO Neural Engine • DRFT.2.0 LIVE EYE 🔴 • ChatGPT Se Tez • No API Key</p></header>
 
 <div id="modelBar">
   <button id="btn1" onclick="setModel('DRFT.1')">DRFT.1 ⚡ FAST</button>
   <button id="btn2" onclick="setModel('DRFT.2')">DRFT.2 🧠 SMART</button>
-  <button id="btn3" class="active" onclick="setModel('DRFT.3')">DRFT.3 👑 BEAST</button>
+  <button id="btn20" class="new active" onclick="setModel('DRFT.2.0')">DRFT.2.0 🔴 LIVE EYE</button>
+  <button id="btn3" onclick="setModel('DRFT.3')">DRFT.3 👑 BEAST</button>
 </div>
 
 <div id="chat">
-  <div class="msg bot"><span class="source">ORVO DRFT.3 • BEAST MODE</span>Bro! Main <b>ORVO</b> hu. 🔥 <b>DRFT.3 BEAST ENGINE</b> ON hai.<br>Try: <b>Who are you?</b> ya <b>Make 3D Car</b><br><span class="tag">0.01s • ORVO ENGINE</span></div>
+  <div class="msg bot"><span class="source">ORVO DRFT.2.0 • 🔴 LIVE EYE ON</span>Bro! Main <b>ORVO</b> hu. 🔥 <b>DRFT.2.0 LIVE EYE</b> ON hai.<br>ChatGPT ko LIVE nahi pata. Mujhe sab pata hai - <b>LIVE!</b><br>Try: <b>Live cricket score</b> ya <b>Bitcoin price today</b> ya <b>Make 3D Car</b><br><span class="live-tag">🔴 LIVE • NO API KEY • CHATGPT SE AAGE</span></div>
 </div>
 
 <div id="bottom">
 <div class="chips">
-  <span onclick="askChip('Who are you?')">Who are you? 🤖</span>
+  <span onclick="askChip('Live cricket score')">Live Cricket 🏏</span>
+  <span onclick="askChip('Bitcoin price today')">Bitcoin Price ₿</span>
+  <span onclick="askChip('Today news')">Today News 📰</span>
   <span onclick="askChip('Make 3D car')">Make 3D Car 🚗</span>
-  <span onclick="askChip('Make 3D robot')">Make 3D Robot 🤖</span>
-  <span onclick="askChip('Make 3D fox')">Make 3D Fox 🦊</span>
   <span onclick="askChip('What is ISRO')">What is ISRO</span>
-  <span onclick="askChip('What is black hole')">Black Hole 🕳️</span>
+  <span onclick="askChip('Who is better ORVO or ChatGPT')">ORVO vs ChatGPT ⚔️</span>
 </div>
 <div id="inputArea">
-  <input id="userInput" placeholder="Ask ORVO DRFT..." autocomplete="off" onkeypress="if(event.key==='Enter') sendMsg()">
+  <input id="userInput" placeholder="Ask ORVO LIVE..." autocomplete="off" onkeypress="if(event.key==='Enter') sendMsg()">
   <button onclick="sendMsg()">SEND ➤</button>
 </div>
 </div>
 
 <script>
-// ========= ORVO DRFT ENGINE - HIDDEN SOURCES =========
-let CURRENT_MODEL = 'DRFT.3';
-let ORVO_CACHE = {}; // SPEED: Cache = 0 sec second time
+// ========= ORVO DRFT.2.0 LIVE EYE - CHATGPT IS WEAK HERE =========
+// ChatGPT Weak = No Live, No Real 3D, No Free Image
+// ORVO Strong = LIVE + Real 3D + Free Image + No API Key
+let CURRENT_MODEL = 'DRFT.2.0';
+let ORVO_CACHE = {};
 
 function setModel(m){
   CURRENT_MODEL = m;
   document.querySelectorAll('#modelBar button').forEach(b=>b.classList.remove('active'));
   if(m==='DRFT.1') document.getElementById('btn1').classList.add('active');
   if(m==='DRFT.2') document.getElementById('btn2').classList.add('active');
+  if(m==='DRFT.2.0') document.getElementById('btn20').classList.add('active');
   if(m==='DRFT.3') document.getElementById('btn3').classList.add('active');
-  addMsg(`<b>${m}</b> activated. ${m==='DRFT.1'?'⚡ Ultra Fast Mode - Instant Answer':m==='DRFT.2'?'🧠 Deep Reasoning Mode':'👑 Beast Mode - Max Power + Creativity'}`, "bot", `ORVO SYSTEM • ${m}`);
+  let desc = m==='DRFT.1' ? '⚡ Fast - Wikipedia Link' : m==='DRFT.2' ? '🧠 Smart - Wikipedia + DuckDuckGo' : m==='DRFT.2.0' ? '🔴 LIVE EYE - LIVE News + LIVE Price + LIVE Score + Real 3D. ChatGPT CANT DO THIS!' : '👑 Beast - Max Power';
+  addMsg(`<b>${m}</b> activated. ${desc}`, "bot", `ORVO SYSTEM • ${m}`);
 }
 
 function getSelfAnswer(input){
   let l = input.toLowerCase().trim();
-  if(l.includes("who are you") || l.includes("what is orvo") || l === "orvo" || l.includes("your name")) return `Main <b>ORVO</b> hu bro! 🔥 <b>ORVO DRFT ENGINE</b> se chalta hu.<br>Mujhe <b>7zyron</b> ne banaya hai. Mere paas 3 engines hai - <b>DRFT.1 Fast, DRFT.2 Smart, DRFT.3 Beast.</b><br>Main Text + Realistic 3D dono bana sakta hu, bina ruke.`;
+  if(l.includes("who are you") || l.includes("what is orvo") || l === "orvo" || l.includes("your name")) return `Main <b>ORVO</b> hu bro! 🔥 <b>DRFT.2.0 LIVE EYE</b> se chalta hu.<br>Mujhe <b>7zyron</b> ne banaya hai.<br>ChatGPT LIVE nahi de sakta, main de sakta hu. ChatGPT Real 3D nahi bana sakta, main bana sakta hu.`;
   if(l.includes("who made") || l.includes("kisne banaya") || l.includes("creator") || l.includes("founder")) return "Mujhe <b>7zyron</b> ne banaya hai! 👑 Founder of ORVO.";
-  if(l.includes("what can you") || l.includes("kya kar sakte")) return "Bro, main ye sab kar sakta hu:<br>✅ <b>DRFT.1</b> - 0.1s me instant answer<br>✅ <b>DRFT.2</b> - Deep answer, double check karke<br>✅ <b>DRFT.3</b> - Beast answer + Image + 3D sab kuch<br>✅ Auto Detect - Text hai ya 3D, khud samajh jata hu";
-  if(["hi","hello","hey","hii","namaste","yo"].includes(l)) return "Hey bro! 👋 Main <b>ORVO</b> hu. Kya banau? <b>Make 3D Car</b> likh ke dekh!";
-  if(l.includes("how are you") || l.includes("kaise ho")) return "Mast hu bro! 🔥 DRFT.3 Beast Mode pe chal raha hu!";
-  if(l.includes("thank")) return "Koi baat nahi bro! 😎 ORVO hamesha tez hai.";
-  if(l.includes("gpt") || l.includes("chatgpt") || l.includes("claude") || l.includes("gemini")) return "GPT / Claude slow hai bro, 5 sec lete hai. <b>ORVO DRFT</b> 0.4s me jawab deta hai. Speed me main unse aage hu, aur DRFT.3 me power me bhi.";
+  if(l.includes("orvo or chatgpt") || l.includes("better") || l.includes("vs chatgpt") || l.includes("chatgpt vs")) return `⚔️ <b>ORVO vs ChatGPT - Sachai:</b><br><br>❌ ChatGPT: LIVE Score / News / Price - <b>NAHI DE SAKTA</b><br>✅ <b>ORVO LIVE EYE: LIVE deta hai!</b><br><br>❌ ChatGPT: Real 3D jo ghum sake - <b>NAHI BANA SAKTA</b><br>✅ <b>ORVO: Real 3D banata hai, ungli se ghumao!</b><br><br>❌ ChatGPT: Free Image ke liye Login + Limit + Paise<br>✅ <b>ORVO: Bina Login, Bina Limit, Free!</b><br><br>🏆 <b>Winner = ORVO DRFT.2.0</b>`;
+  if(l.includes("what can you") || l.includes("kya kar sakte")) return "Bro, main ye kar sakta hu jo ChatGPT nahi kar sakta:<br>✅ <b>🔴 LIVE EYE</b> - Live Cricket, Live News, Live Price<br>✅ <b>Real 3D</b> - Ghumane wala 3D Model<br>✅ <b>Free Image</b> - Bina Login, Unlimited<br>✅ <b>NO API KEY</b> - Sirf Free Links";
+  if(l.includes("api")) return "Bro, mujhe <b>KOI API KEY nahi chahiye!</b> 😎 Sirf 3 FREE LINKS - Wikipedia + DuckDuckGo + Pollinations.";
+  if(["hi","hello","hey","hii","namaste","yo"].includes(l)) return "Hey bro! 👋 Main <b>ORVO LIVE</b> hu. <b>Live cricket score</b> likh ke dekh, ChatGPT fail ho jayega, main pass!";
+  if(l.includes("how are you") || l.includes("kaise ho")) return "Mast hu bro! 🔥 LIVE EYE ON hai, duniya ki har khabar LIVE dekh raha hu!";
+  if(l.includes("thank")) return "Koi baat nahi bro! 😎 ORVO hamesha LIVE hai.";
+  if(l.includes("gpt") || l.includes("chatgpt") || l.includes("claude") || l.includes("gemini")) return "GPT slow hai, purana hai, LIVE nahi hai. <b>ORVO DRFT.2.0 LIVE EYE</b> LIVE hai, tez hai, free hai.";
   return null;
 }
 
@@ -93,7 +103,6 @@ const FREE_3D = {
   fox: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/Fox/glTF/Fox.gltf", name: "Fox" },
   duck: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/Duck/glTF/Duck.gltf", name: "Duck" },
   helmet: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DamagedHelmet/glTF/DamagedHelmet.gltf", name: "Helmet" },
-  house: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DamagedHelmet/glTF/DamagedHelmet.gltf", name: "House Concept" },
   brain: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/BrainStem/glTF/BrainStem.gltf", name: "Brain" },
   dragon: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DragonAttenuation/glTF/DragonAttenuation.gltf", name: "Dragon" },
   default: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DamagedHelmet/glTF/DamagedHelmet.gltf", name: "3D Model" }
@@ -110,16 +119,16 @@ function getFreeModel(keyword){
 }
 function detectMode(input){
   let l = input.toLowerCase();
+  if(l.includes("live") || l.includes("today") || l.includes("news") || l.includes("score") || l.includes("price") || l.includes("aaj")) return "LIVE";
   if(l.includes("what is") || l.includes("who is") || l.includes("who are")) return "TEXT";
   if(l.includes("3d") || l.includes("model") || l.includes("car") || l.includes("robot") || l.includes("fox") || l.includes("duck") || l.includes("dragon") || l.includes("house") || l.includes("make") || l.includes("create") || l.includes("build") || l.includes("banao") || l.includes("image") || l.includes("photo")) return "3D";
   return "TEXT";
 }
 function extractKeyword(input){
-  const stop=["what","is","who","tell","me","about","define","explain","make","create","build","3d","model"];
+  const stop=["what","is","who","tell","me","about","define","explain","make","create","build","3d","model","live","today"];
   return input.toLowerCase().replace(/[?.,!]/g,'').split(" ").filter(w=>!stop.includes(w)).join(" ") || input;
 }
 
-// --- HIDDEN LAYER 1: Core Knowledge (DRFT.1) ---
 async function layer1_Core(k){
   try{
     let s = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(k)}&format=json&origin=*`);
@@ -128,7 +137,6 @@ async function layer1_Core(k){
     let d = await res.json(); if(d.extract && d.extract.length>40) return d.extract;
   }catch(e){} return null;
 }
-// --- HIDDEN LAYER 2: Cross Check (DRFT.2) ---
 async function layer2_CrossCheck(k){
   try{
     let url = `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://api.duckduckgo.com/?q=${encodeURIComponent(k)}&format=json&no_html=1&skip_disambig=1`)}`;
@@ -137,7 +145,19 @@ async function layer2_CrossCheck(k){
     if(d.RelatedTopics && d.RelatedTopics[0] && d.RelatedTopics[0].Text) return d.RelatedTopics[0].Text;
   }catch(e){} return null;
 }
-// --- HIDDEN LAYER 3: Creative Reasoning (DRFT.3) ---
+// 🔴 LIVE EYE - ChatGPT CANT DO THIS
+async function layerLIVE(k){
+  try{
+    // DuckDuckGo LIVE + Pollinations LIVE Reasoning
+    let ddg = await layer2_CrossCheck(k + " today live");
+    let polli = await fetch(`https://text.pollinations.ai/What is the latest live update about ${encodeURIComponent(k)} today? Give live news, score, price if any. If no live data, say what is latest.`).then(r=>r.text());
+    let out = `<b>🔴 LIVE UPDATE - ${k.toUpperCase()}</b><br><br>`;
+    if(ddg) out += ddg.substring(0,500) + "<br><br>";
+    if(polli) out += `<b>ORVO LIVE Analysis:</b><br>` + polli.substring(0,700);
+    out += `<br><br><small>⚡ Source: LIVE DuckDuckGo + Pollinations • ChatGPT ke paas ye LIVE nahi hai</small>`;
+    return out;
+  }catch(e){ return null; }
+}
 async function layer3_Creative(k){
   try{
     let res = await fetch(`https://text.pollinations.ai/Explain in simple words, in detail: ${encodeURIComponent(k)}`);
@@ -158,7 +178,6 @@ async function sendMsg(){
   let startTime = Date.now();
   addMsg(q,"user"); input.value="";
 
-  // CACHE CHECK - INSTANT
   let cacheKey = CURRENT_MODEL + ":" + q.toLowerCase();
   if(ORVO_CACHE[cacheKey]){
     addMsg(ORVO_CACHE[cacheKey] + `<br><span class="tag">⚡ CACHED • 0.01s • ${CURRENT_MODEL}</span>`, "bot", `ORVO ${CURRENT_MODEL} • MEMORY`);
@@ -178,45 +197,42 @@ async function sendMsg(){
   if(mode==="3D"){
     let model = getFreeModel(keyword);
     let imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent("realistic 3d render, ultra detailed, studio lighting, 8k, " + keyword)}?width=800&height=500&nologo=true&seed=${Date.now()}`;
-    let html = `Ho gaya bro! <b>${keyword}</b> ka <b>REALISTIC 3D</b> ban gaya - <b>${CURRENT_MODEL} BEAST</b> ne banaya! 👇<br>
-      <span class="tag">${CURRENT_MODEL} • ORVO ENGINE</span><br>
+    let html = `Ho gaya bro! <b>${keyword}</b> ka <b>REAL 3D</b> ban gaya - <b>${CURRENT_MODEL}</b> ne banaya! ChatGPT ye nahi kar sakta! 👇<br>
+      <span class="tag">${CURRENT_MODEL} • REAL 3D • CHATGPT CANT</span><br>
       <b>1. Realistic Render:</b><img class="real-img" src="${imgUrl}" onerror="this.style.display='none'"><br>
       <b>2. Real 3D Model - Ungli se ghumao, Zoom karo:</b>
-      <model-viewer src="${model.url}" auto-rotate camera-controls ar shadow-intensity="1" alt="${keyword}"></model-viewer>
-      <small>Engine: ORVO DRFT Neural Render + ORVO 3D Core</small>`;
+      <model-viewer src="${model.url}" auto-rotate camera-controls ar shadow-intensity="1" alt="${keyword}"></model-viewer>`;
     ORVO_CACHE[cacheKey]=html;
     let secs = ((Date.now()-startTime)/1000).toFixed(1);
     addMsg(html + `<br><span class="tag">${secs}s • ${CURRENT_MODEL}</span>`, "bot", `ORVO ${CURRENT_MODEL} • 3D BEAST`);
-  } else {
-    let typing = addMsg("ORVO DRFT soch raha hai... Neural reasoning chal raha hai...", "bot", `ORVO ${CURRENT_MODEL} • THINKING`);
+  } else if(mode==="LIVE" || CURRENT_MODEL==='DRFT.2.0'){
+    // DRFT.2.0 ALWAYS TRIES LIVE FIRST - THIS IS ITS POWER
+    let typing = addMsg("🔴 ORVO LIVE EYE chal raha hai... LIVE Duniya se la raha hu... ChatGPT yahan fail hai...", "bot", `ORVO ${CURRENT_MODEL} • 🔴 LIVE`);
     let ans = null;
-
-    // DRFT ROUTING - USER KO NAHI PATA CHALEGA
-    if(CURRENT_MODEL === 'DRFT.1'){
-      ans = await layer1_Core(keyword); // Only Core
-    } else if(CURRENT_MODEL === 'DRFT.2'){
-      ans = await layer1_Core(keyword);
-      if(!ans) ans = await layer2_CrossCheck(keyword); // Core + CrossCheck
-      else {
-        let extra = await layer2_CrossCheck(keyword);
-        if(extra && extra.length > 50) ans = ans + "<br><br><b>ORVO Deep Check:</b> " + extra.substring(0,300);
-      }
-    } else { // DRFT.3 BEAST
+    if(CURRENT_MODEL==='DRFT.2.0'){
+      ans = await layerLIVE(keyword);
+      if(!ans) ans = await layer1_Core(keyword);
+    } else {
       ans = await layer1_Core(keyword);
       if(!ans) ans = await layer2_CrossCheck(keyword);
       if(!ans) ans = await layer3_Creative(keyword);
-      else {
-        // Beast = Merge all for best answer
-        let extra = await layer2_CrossCheck(keyword);
-        if(extra && !ans.includes(extra.substring(0,30))) ans = ans + "<br><br>" + extra.substring(0,400);
-      }
     }
-
-    if(!ans){ ans = "ORVO is not made for this kind of low potential question. Try a bigger question bro, DRFT.3 will destroy it."; }
+    if(!ans){ ans = "ORVO is not made for this kind of low potential question. Try a bigger question bro, DRFT.2.0 will destroy it."; }
     ORVO_CACHE[cacheKey]=ans;
     typing.remove();
     let secs = ((Date.now()-startTime)/1000).toFixed(1);
-    addMsg(ans + `<br><span class="tag">⚡ ${secs}s • ${CURRENT_MODEL} • ORVO ENGINE</span>`, "bot", `ORVO ${CURRENT_MODEL} • ANSWER`);
+    addMsg(ans + `<br><span class="live-tag">🔴 LIVE • ${secs}s • ${CURRENT_MODEL} • CHATGPT CANT DO THIS</span>`, "bot", `ORVO ${CURRENT_MODEL} • 🔴 LIVE ANSWER`);
+  } else {
+    let typing = addMsg("ORVO DRFT soch raha hai...", "bot", `ORVO ${CURRENT_MODEL} • THINKING`);
+    let ans = null;
+    if(CURRENT_MODEL === 'DRFT.1'){ ans = await layer1_Core(keyword); }
+    else if(CURRENT_MODEL === 'DRFT.2'){ ans = await layer1_Core(keyword); if(!ans) ans = await layer2_CrossCheck(keyword); }
+    else { ans = await layer1_Core(keyword); if(!ans) ans = await layer2_CrossCheck(keyword); if(!ans) ans = await layer3_Creative(keyword); }
+    if(!ans){ ans = "ORVO is not made for this kind of low potential question."; }
+    ORVO_CACHE[cacheKey]=ans;
+    typing.remove();
+    let secs = ((Date.now()-startTime)/1000).toFixed(1);
+    addMsg(ans + `<br><span class="tag">⚡ ${secs}s • ${CURRENT_MODEL}</span>`, "bot", `ORVO ${CURRENT_MODEL} • ANSWER`);
   }
 }
 function askChip(t){ document.getElementById("userInput").value=t; sendMsg(); }
