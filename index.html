@@ -1,241 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ORVO - DRFT AI</title>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-  body{background:#0a0a0a;color:white;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-  header{background:#111;padding:12px;text-align:center;border-bottom:2px solid #ff0000}
-  header h1{font-size:22px} header h1 span{color:#00ff88}
-  header p{font-size:11px;color:#aaa}
-  #modelBar{display:flex;gap:6px;justify-content:center;padding:8px;background:#0f0f0f;border-bottom:1px solid #222;overflow-x:auto}
-  #modelBar button{padding:7px 12px;border-radius:20px;border:1px solid #333;background:#1e1e1e;color:#aaa;font-size:12px;font-weight:bold;cursor:pointer;white-space:nowrap}
-  #modelBar button.active{background:#00ff88;color:#000;border-color:#00ff88}
-  #modelBar button.new{border-color:#ff0000;color:#ff5555}
-  #modelBar button.new.active{background:#ff0000;color:#fff;border-color:#ff0000}
-  #chat{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:12px}
-  .msg{max-width:92%;padding:12px 15px;border-radius:15px;line-height:1.6;font-size:15px;word-wrap:break-word}
-  .user{background:#00ff88;color:black;align-self:flex-end}
-  .bot{background:#1e1e1e;align-self:flex-start;border:1px solid #333}
-  .bot b{color:#00ff88}
-  .source{font-size:11px;color:#00ff88;display:block;margin-bottom:5px;font-weight:bold}
-  .real-img{width:100%;border-radius:12px;margin-top:10px;border:1px solid #00ff88}
-  model-viewer{width:100%;height:320px;background:#111;border-radius:12px;margin-top:10px;border:1px solid #00ff88}
-  #bottom{flex-shrink:0;background:#111;border-top:1px solid #222;padding:10px}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chips span{background:#222;padding:8px 13px;border-radius:20px;font-size:12px;white-space:nowrap;cursor:pointer;border:1px solid #333}
-  #inputArea{display:flex;gap:8px}
-  #userInput{flex:1;padding:13px 16px;border-radius:25px;border:1px solid #333;background:#1e1e1e;color:white;outline:none}
-  button{padding:13px 20px;border:none;border-radius:25px;background:#00ff88;color:black;font-weight:bold;cursor:pointer}
-  .tag{display:inline-block;background:#00ff88;color:#000;font-size:11px;padding:3px 8px;border-radius:10px;margin-top:8px;font-weight:bold}
-  .live-tag{display:inline-block;background:#ff0000;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;margin-top:8px;font-weight:bold}
-</style>
-</head>
-<body>
-
-<header><h1>OR<span>VO</span> - DRFT AI</h1><p>ORVO Neural Engine • DRFT.2.0 LIVE EYE 🔴 • ChatGPT Se Tez • No API Key</p></header>
-
-<div id="modelBar">
-  <button id="btn1" onclick="setModel('DRFT.1')">DRFT.1 ⚡ FAST</button>
-  <button id="btn2" onclick="setModel('DRFT.2')">DRFT.2 🧠 SMART</button>
-  <button id="btn20" class="new active" onclick="setModel('DRFT.2.0')">DRFT.2.0 🔴 LIVE EYE</button>
-  <button id="btn3" onclick="setModel('DRFT.3')">DRFT.3 👑 BEAST</button>
-</div>
-
-<div id="chat">
-  <div class="msg bot"><span class="source">ORVO DRFT.2.0 • 🔴 LIVE EYE ON</span>Bro! Main <b>ORVO</b> hu. 🔥 <b>DRFT.2.0 LIVE EYE</b> ON hai.<br>ChatGPT ko LIVE nahi pata. Mujhe sab pata hai - <b>LIVE!</b><br>Try: <b>Live cricket score</b> ya <b>Bitcoin price today</b> ya <b>Make 3D Car</b><br><span class="live-tag">🔴 LIVE • NO API KEY • CHATGPT SE AAGE</span></div>
-</div>
-
-<div id="bottom">
-<div class="chips">
-  <span onclick="askChip('Live cricket score')">Live Cricket 🏏</span>
-  <span onclick="askChip('Bitcoin price today')">Bitcoin Price ₿</span>
-  <span onclick="askChip('Today news')">Today News 📰</span>
-  <span onclick="askChip('Make 3D car')">Make 3D Car 🚗</span>
-  <span onclick="askChip('What is ISRO')">What is ISRO</span>
-  <span onclick="askChip('Who is better ORVO or ChatGPT')">ORVO vs ChatGPT ⚔️</span>
-</div>
-<div id="inputArea">
-  <input id="userInput" placeholder="Ask ORVO LIVE..." autocomplete="off" onkeypress="if(event.key==='Enter') sendMsg()">
-  <button onclick="sendMsg()">SEND ➤</button>
-</div>
-</div>
-
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JORVAY - COGVIDEO + ANIMATEDIFF</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#050505;color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}#pw{background:#000;color:#00ff88;font-size:10px;text-align:center;padding:5px;font-weight:800}#top{background:#111;padding:10px 12px;display:flex;justify-content:space-between;border-bottom:2px solid #00ff88}h1{font-size:22px}h1 span{color:#00ff88}#tb{display:flex;gap:5px;padding:7px;background:#0d0d0d;overflow-x:auto}#tb button{white-space:nowrap;background:#1e1e1e;color:#fff;border:1px solid #00ff88;padding:8px 11px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer}#tb button.a{background:#00ff88;color:#000}.pn{display:none;padding:10px;background:#111;border-bottom:2px solid #00ff88;max-height:48vh;overflow-y:auto}.pn.s{display:block}.pn textarea,.pn input{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#1e1e1e;color:#fff;margin-bottom:6px;outline:none}.pn button{padding:11px 13px;border:none;border-radius:20px;background:#00ff88;font-weight:800;cursor:pointer;margin:3px}.pn video,.pn canvas,.pn img{width:100%;border-radius:10px;border:2px solid #00ff88;background:#000;margin-top:6px}#chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}.m{max-width:92%;padding:12px;border-radius:14px;line-height:1.6;font-size:14px;white-space:pre-wrap;word-wrap:break-word}.u{background:#00ff88;color:#000;align-self:flex-end}.b{background:#1a1a1a;align-self:flex-start;border:1px solid #2a2a2a}.b b{color:#00ff88}.im{width:100%;border-radius:12px;margin-top:8px;border:2px solid #00ff88}#bt{background:#111;padding:10px;display:flex;gap:7px}#q{flex:1;padding:12px;border-radius:25px;border:1px solid #333;background:#1e1e1e;color:#fff;outline:none}#go{padding:12px 18px;border:none;border-radius:25px;background:#00ff88;font-weight:800}</style></head><body>
+<div id="pw">JORVAY ⚡ POWERED BY META.AI • ORDER: POLLINATIONS → HACKCLUB → KILO → CLAUDE → WIKI → DUCK → BACKUP</div>
+<div id="top"><h1 style="display:flex;align-items:center;gap:8px"><span style="width:38px;height:38px;border-radius:50%;background:#000;border:2px solid #00ff88;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;flex-shrink:0">Jorvay</span>JOR<span>VAY</span></h1><span style="background:#00ff88;color:#000;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800">DRFT.4.I</span></div>
+<div id="tb"><button onclick="ot('c',this)" class="a">💬 Chat</button><button onclick="ot('cg',this)">🎬 CogVideo</button><button onclick="ot('an',this)">✨ AnimateDiff</button><button onclick="ot('ft',this)">⚡ Instant Video</button></div>
+<div id="p-cg" class="pn"><textarea id="ct" rows="2" placeholder="Video likho... Black car drifting, fire smoke"></textarea><button onclick="cog()">🎬 COGVIDEO MAKE VIDEO</button><button onclick="hf('cog')">🔗 Open Space</button><video id="cv" controls style="display:none"></video><div id="cs" style="font-size:12px;color:#aaa">CogVideoX-5B • No Key • 1-2 min</div><iframe id="cf" style="display:none;width:100%;height:280px;border:2px solid #00ff88;border-radius:10px"></iframe></div>
+<div id="p-an" class="pn"><textarea id="at" rows="2" placeholder="Photo kaise hile? Lion roaring"></textarea><input type="file" id="af" accept="image/*"><button onclick="anim()">✨ ANIMATEDIFF - PHOTO TO VIDEO</button><button onclick="hf('anim')">🔗 Open Space</button><img id="ap" style="display:none"><canvas id="ac" width="640" height="360" style="display:none"></canvas><video id="av" controls style="display:none"></video><div id="as" style="font-size:12px;color:#aaa">Photo upload karo, video ban jayegi</div><iframe id="anf" style="display:none;width:100%;height:280px;border:2px solid #00ff88;border-radius:10px"></iframe></div>
+<div id="p-ft" class="pn"><textarea id="ft" rows="2" placeholder="Fast video... DRFT.4.I IS LAUNCHED"></textarea><button onclick="fast()">⚡ MAKE INSTANT VIDEO</button><button onclick="df()" id="fdl" style="display:none">⬇️ Download</button><canvas id="fc" width="640" height="360" style="display:none"></canvas><video id="fv" controls style="display:none"></video><div id="fs" style="font-size:12px;color:#aaa">Browser me banega • 100% chalega</div></div>
+<div id="chat"></div>
+<div id="bt"><input id="q" placeholder="Ask JORVAY... 'image of Shiva' / 'video of car'"><button id="go" onclick="go()">SEND</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@gradio/client@1.9.0/dist/index.min.js"></script>
 <script>
-// ========= ORVO DRFT.2.0 LIVE EYE - CHATGPT IS WEAK HERE =========
-// ChatGPT Weak = No Live, No Real 3D, No Free Image
-// ORVO Strong = LIVE + Real 3D + Free Image + No API Key
-let CURRENT_MODEL = 'DRFT.2.0';
-let ORVO_CACHE = {};
-
-function setModel(m){
-  CURRENT_MODEL = m;
-  document.querySelectorAll('#modelBar button').forEach(b=>b.classList.remove('active'));
-  if(m==='DRFT.1') document.getElementById('btn1').classList.add('active');
-  if(m==='DRFT.2') document.getElementById('btn2').classList.add('active');
-  if(m==='DRFT.2.0') document.getElementById('btn20').classList.add('active');
-  if(m==='DRFT.3') document.getElementById('btn3').classList.add('active');
-  let desc = m==='DRFT.1' ? '⚡ Fast - Wikipedia Link' : m==='DRFT.2' ? '🧠 Smart - Wikipedia + DuckDuckGo' : m==='DRFT.2.0' ? '🔴 LIVE EYE - LIVE News + LIVE Price + LIVE Score + Real 3D. ChatGPT CANT DO THIS!' : '👑 Beast - Max Power';
-  addMsg(`<b>${m}</b> activated. ${desc}`, "bot", `ORVO SYSTEM • ${m}`);
+function ot(id,b){document.querySelectorAll('.pn').forEach(p=>p.classList.remove('s'));document.querySelectorAll('#tb button').forEach(x=>x.classList.remove('a'));if(id!='c')document.getElementById('p-'+id).classList.add('s');b.classList.add('a')}
+function am(t,w){var c=document.getElementById('chat'),d=document.createElement('div');d.className='m '+(w||'b');d.innerHTML=t;c.appendChild(d);c.scrollTop=c.scrollHeight;return d}
+am('<b>JORVAY DRFT.4.I 👑</b><br>Built by <b>7zyron</b> - Nanjangud<br><b>Order: Pollinations → HackClub → Kilo → ClaudeFree → Wikipedia → DuckDuckGo → Backup</b><br>⚡ POWERED BY META.AI • No Key');
+function B(q){var l=q.toLowerCase();
+if(l.includes('shivaji')||l.includes('chatrapati')||l.includes('chhatrapati'))return '<b>Chhatrapati Shivaji Maharaj</b><br>Maratha Empire ke founder. 1674 me Raigad pe Rajyabhishek. Mahan warrior, Swarajya banaya. Born: 19 Feb 1630, Shivneri Fort.';
+if(l.includes('ceo')){var o={'apple':'<b>CEO Apple - Tim Cook</b>','openai':'<b>CEO OpenAI - Sam Altman</b>','google':'<b>CEO Google - Sundar Pichai</b><br>Tamil Nadu se.','tesla':'<b>CEO Tesla - Elon Musk</b>','microsoft':'<b>CEO Microsoft - Satya Nadella</b><br>Hyderabad se.','meta':'<b>CEO Meta - Mark Zuckerberg</b>','amazon':'<b>CEO Amazon - Andy Jassy</b>','reliance':'<b>Chairman Reliance - Mukesh Ambani</b>','nvidia':'<b>CEO NVIDIA - Jensen Huang</b>','tata':'<b>Chairman Tata - N Chandrasekaran</b>'};for(var k in o){if(l.includes(k))return o[k]}}
+if(l.includes('isro'))return '<b>ISRO</b><br>India ki space agency, Bengaluru me. Chandrayaan-3 se Moon South Pole pe landing.';
+if(l.includes('modi'))return '<b>Narendra Modi</b><br>India ke PM hai, 2014 se.';
+if(l.includes('virat'))return '<b>Virat Kohli</b><br>India ke best batsman, King Kohli.';
+if(l.includes('photosynthesis'))return '<b>Photosynthesis</b><br>Plants sunlight + water + CO2 se khana banate hai, oxygen nikalta hai.';
+if(l.includes('makkhi')||(l.includes('fly')&&l.includes('train')))return '<b>Answer: 150 km</b><br>Train 1 hr me milegi, makkhi 150 km/h se 1 hr udegi = 150 km.';
+if(l.includes('jorvay'))return '<b>JORVAY - Original Vision</b><br>7zyron ne banaya, 13 saal, Nanjangud se. AI se AGI ban raha hai.';
+if(l.includes('zyron'))return '<b>ZYRON 👑</b><br>13 saal, Nanjangud se. JORVAY ka creator.';
+if(l.includes('agi'))return '<b>AI to AGI</b><br>AI = jawab deta hai, AGI = insaan jaisa sochega.';
+if(l.includes('html')||l.includes('code'))return '<b>HTML</b><br>HTML se website banti hai. &lt;h1&gt;Hello JORVAY&lt;/h1&gt;';
+if(l.includes('github'))return '<b>GitHub</b><br>Code save hota hai. 7zyron final code GitHub pe daalta hai.';
+if(l.includes('hugging'))return '<b>Hugging Face</b><br>AI ka demo dikhate hai.';
+if(l.includes('nanjangud'))return '<b>Nanjangud</b><br>Karnataka, Mysore ke paas. Wahi se JORVAY bana.';
+if(l.includes('mysore'))return '<b>Mysoresouls</b><br>Zyron ko podcast ke liye bulaya, VIP Guest!';
+if(l.includes('python'))return '<b>Python</b><br>AI ke liye easy. print("Hello JORVAY")';
+if(l.includes('kaise ho')||l.includes('how are you'))return 'Main mast hu bro! JORVAY Powered by Meta.ai chal raha hai.';
+if(l.includes('thank'))return 'Welcome bro! ❤️ Tu hi JORVAY ko bada bana raha hai.';
+if(l.includes('bye'))return 'Bye bro! AI to AGI tak rukna nahi hai!';
+if(l.includes('who are you'))return 'I am <b>JORVAY ULTIMATE</b>. Built by <b>7zyron</b>.';
+if(l=='hi'||l=='hello'||l=='hey'||l=='hii'||l=='namaste')return 'Hello bro! I am <b>JORVAY ULTIMATE 👑</b>.';
+var m=q.match(/(\d+)\s*([\+\-\*\/x])\s*(\d+)/);if(m){var a=+m[1],b=+m[3],o=m[2],r=0;if(o==='+')r=a+b;if(o==='-')r=a-b;if(o==='*'||o==='x')r=a*b;if(o==='/')r=a/b;return '<b>Answer: '+r+'</b><br>'+a+' '+o+' '+b+' = <b>'+r+'</b>'}
+return '<b>JORVAY</b> - Original Vision, 7zyron ne banaya, Nanjangud se. AI se AGI ban raha hu. Hugging Face pe demo, GitHub pe final.'}
+/* ===== NEW ORDER: 1 POLLINATIONS → 2 HACKCLUB → 3 KILO → 4 CLAUDE → 5 WIKI → 6 DUCK → 7 BACKUP ===== */
+function isBad(t){if(!t)return true;var l=String(t).toLowerCase();return l.includes('free limit')||l.includes('enter.pollinations')||l.includes('get unlimited')||l.includes('service_unavailable')||l.includes('api key')||String(t).length<20}
+function go(){var i=document.getElementById('q'),q=i.value.trim();if(!q)return;var l=q.toLowerCase();i.value='';am(q,'u');
+if(l.includes('video')||l.includes('cog')){ot('cg',document.querySelectorAll('#tb button')[1]);document.getElementById('ct').value=q.replace(/video|cog/gi,'');cog();return}
+if(l.includes('animate')){ot('an',document.querySelectorAll('#tb button')[2]);return}
+if(l.includes('image')||l.includes('poster')){mkImg(q.replace(/image of|image|poster/gi,'')||q);return}
+var box=am('⏳ JORVAY soch raha hai... <small>1. Pollinations try ho raha hai...</small>','b');tryLive(q,box)}
+async function tryLive(q,box){
+var done=false;function setA(t,src){if(done)return;if(!t||isBad(t))return;done=true;box.innerHTML='<b>'+q+'</b><br><br>'+String(t).substring(0,1600).replace(/\n/g,'<br>')+'<br><small>⚡ Source: '+src+'</small>'}
+var P='You are JORVAY, smart AI. Answer in Hinglish simple. Question: '+q;
+// 1. POLLINATIONS - MUST WORK - 5 MODELS
+var models=['openai-large','openai','deepseek','llama','mistral'];
+for(var mi=0;mi<models.length;mi++){if(done)break;box.innerHTML='⏳ JORVAY soch raha hai... <small>1. Pollinations ('+models[mi]+') try ho raha hai...</small>';
+try{var r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:models[mi],messages:[{role:'system',content:P},{role:'user',content:q}],max_tokens:1000})});var d=await r.json();var t=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;setA(t,'Pollinations '+models[mi])}catch(e){}
+if(!done){try{var r2=await fetch('https://text.pollinations.ai/'+encodeURIComponent(P)+'?model='+models[mi]);var t2=await r2.text();setA(t2,'Pollinations GET '+models[mi])}catch(e){}}
 }
-
-function getSelfAnswer(input){
-  let l = input.toLowerCase().trim();
-  if(l.includes("who are you") || l.includes("what is orvo") || l === "orvo" || l.includes("your name")) return `Main <b>ORVO</b> hu bro! 🔥 <b>DRFT.2.0 LIVE EYE</b> se chalta hu.<br>Mujhe <b>7zyron</b> ne banaya hai.<br>ChatGPT LIVE nahi de sakta, main de sakta hu. ChatGPT Real 3D nahi bana sakta, main bana sakta hu.`;
-  if(l.includes("who made") || l.includes("kisne banaya") || l.includes("creator") || l.includes("founder")) return "Mujhe <b>7zyron</b> ne banaya hai! 👑 Founder of ORVO.";
-  if(l.includes("orvo or chatgpt") || l.includes("better") || l.includes("vs chatgpt") || l.includes("chatgpt vs")) return `⚔️ <b>ORVO vs ChatGPT - Sachai:</b><br><br>❌ ChatGPT: LIVE Score / News / Price - <b>NAHI DE SAKTA</b><br>✅ <b>ORVO LIVE EYE: LIVE deta hai!</b><br><br>❌ ChatGPT: Real 3D jo ghum sake - <b>NAHI BANA SAKTA</b><br>✅ <b>ORVO: Real 3D banata hai, ungli se ghumao!</b><br><br>❌ ChatGPT: Free Image ke liye Login + Limit + Paise<br>✅ <b>ORVO: Bina Login, Bina Limit, Free!</b><br><br>🏆 <b>Winner = ORVO DRFT.2.0</b>`;
-  if(l.includes("what can you") || l.includes("kya kar sakte")) return "Bro, main ye kar sakta hu jo ChatGPT nahi kar sakta:<br>✅ <b>🔴 LIVE EYE</b> - Live Cricket, Live News, Live Price<br>✅ <b>Real 3D</b> - Ghumane wala 3D Model<br>✅ <b>Free Image</b> - Bina Login, Unlimited<br>✅ <b>NO API KEY</b> - Sirf Free Links";
-  if(l.includes("api")) return "Bro, mujhe <b>KOI API KEY nahi chahiye!</b> 😎 Sirf 3 FREE LINKS - Wikipedia + DuckDuckGo + Pollinations.";
-  if(["hi","hello","hey","hii","namaste","yo"].includes(l)) return "Hey bro! 👋 Main <b>ORVO LIVE</b> hu. <b>Live cricket score</b> likh ke dekh, ChatGPT fail ho jayega, main pass!";
-  if(l.includes("how are you") || l.includes("kaise ho")) return "Mast hu bro! 🔥 LIVE EYE ON hai, duniya ki har khabar LIVE dekh raha hu!";
-  if(l.includes("thank")) return "Koi baat nahi bro! 😎 ORVO hamesha LIVE hai.";
-  if(l.includes("gpt") || l.includes("chatgpt") || l.includes("claude") || l.includes("gemini")) return "GPT slow hai, purana hai, LIVE nahi hai. <b>ORVO DRFT.2.0 LIVE EYE</b> LIVE hai, tez hai, free hai.";
-  return null;
+// 2. HACKCLUB
+if(!done){box.innerHTML='⏳ Pollinations fail → <small>2. HackClub AI try ho raha hai...</small>';
+try{var hr=await fetch('https://ai.hackclub.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:P}]})});var hj=await hr.json();var ht=hj.choices&&hj.choices[0]&&hj.choices[0].message&&hj.choices[0].message.content;setA(ht,'HackClub AI')}catch(e){}}
+// 3. KILO
+if(!done){box.innerHTML='⏳ HackClub fail → <small>3. Kilo AI try ho raha hai...</small>';
+try{var kr=await fetch('https://api.kilo.ai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'nemotron-3-ultra',messages:[{role:'user',content:P}]})});var kj=await kr.json();var kt=kj.choices&&kj.choices[0]&&kj.choices[0].message&&kj.choices[0].message.content;setA(kt,'Kilo AI')}catch(e){}}
+// 4. CLAUDEFREE
+if(!done){box.innerHTML='⏳ Kilo fail → <small>4. ClaudeFree try ho raha hai...</small>';
+try{var cr=await fetch('https://api.claudefreeapikey.com/ask?q='+encodeURIComponent(P));var ct=await cr.text();setA(ct,'ClaudeFree')}catch(e){}}
+// 5. WIKIPEDIA
+if(!done){box.innerHTML='⏳ ClaudeFree fail → <small>5. Wikipedia try ho raha hai...</small>';
+try{var kw=q.replace(/^(who is|what is|tell me about|about)\s+/i,'').replace(/\?$/,'').trim()||q;var wr=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(kw)+'&format=json&origin=*');var wj=await wr.json();var s=wj.query&&wj.query.search&&wj.query.search[0];if(s){var sr=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(s.title));var sj=await sr.json();if(sj.extract&&sj.extract.length>60)setA(sj.extract,'Wikipedia')}}catch(e){}}
+// 6. DUCKDUCKGO
+if(!done){box.innerHTML='⏳ Wikipedia fail → <small>6. DuckDuckGo try ho raha hai...</small>';
+try{var dr=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1');var dj=await dr.json();var dt=dj.AbstractText||'';if(dt&&dt.length>60)setA(dt,'DuckDuckGo')}catch(e){}}
+// 7. BACKUP BRAIN
+if(!done){box.innerHTML='<b>'+q+'</b><br><br>'+B(q)+'<br><small>⚡ JORVAY BACKUP BRAIN - Instant, No Internet Needed</small>'}
 }
-
-const FREE_3D = {
-  car: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/Car/glTF/Car.gltf", name: "Sports Car" },
-  robot: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/RobotExpressive/glTF/RobotExpressive.gltf", name: "Robot" },
-  fox: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/Fox/glTF/Fox.gltf", name: "Fox" },
-  duck: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/Duck/glTF/Duck.gltf", name: "Duck" },
-  helmet: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DamagedHelmet/glTF/DamagedHelmet.gltf", name: "Helmet" },
-  brain: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/BrainStem/glTF/BrainStem.gltf", name: "Brain" },
-  dragon: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DragonAttenuation/glTF/DragonAttenuation.gltf", name: "Dragon" },
-  default: { url: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DamagedHelmet/glTF/DamagedHelmet.gltf", name: "3D Model" }
-};
-function getFreeModel(keyword){
-  if(keyword.includes("car") || keyword.includes("gadi") || keyword.includes("bike")) return FREE_3D.car;
-  if(keyword.includes("robot")) return FREE_3D.robot;
-  if(keyword.includes("fox") || keyword.includes("dog") || keyword.includes("animal") || keyword.includes("cat")) return FREE_3D.fox;
-  if(keyword.includes("duck") || keyword.includes("bird")) return FREE_3D.duck;
-  if(keyword.includes("helmet") || keyword.includes("house") || keyword.includes("ghar")) return FREE_3D.helmet;
-  if(keyword.includes("dragon")) return FREE_3D.dragon;
-  if(keyword.includes("brain")) return FREE_3D.brain;
-  return FREE_3D.default;
-}
-function detectMode(input){
-  let l = input.toLowerCase();
-  if(l.includes("live") || l.includes("today") || l.includes("news") || l.includes("score") || l.includes("price") || l.includes("aaj")) return "LIVE";
-  if(l.includes("what is") || l.includes("who is") || l.includes("who are")) return "TEXT";
-  if(l.includes("3d") || l.includes("model") || l.includes("car") || l.includes("robot") || l.includes("fox") || l.includes("duck") || l.includes("dragon") || l.includes("house") || l.includes("make") || l.includes("create") || l.includes("build") || l.includes("banao") || l.includes("image") || l.includes("photo")) return "3D";
-  return "TEXT";
-}
-function extractKeyword(input){
-  const stop=["what","is","who","tell","me","about","define","explain","make","create","build","3d","model","live","today"];
-  return input.toLowerCase().replace(/[?.,!]/g,'').split(" ").filter(w=>!stop.includes(w)).join(" ") || input;
-}
-
-async function layer1_Core(k){
-  try{
-    let s = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(k)}&format=json&origin=*`);
-    let sj = await s.json(); if(!sj.query.search.length) return null;
-    let res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(sj.query.search[0].title)}`);
-    let d = await res.json(); if(d.extract && d.extract.length>40) return d.extract;
-  }catch(e){} return null;
-}
-async function layer2_CrossCheck(k){
-  try{
-    let url = `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://api.duckduckgo.com/?q=${encodeURIComponent(k)}&format=json&no_html=1&skip_disambig=1`)}`;
-    let res = await fetch(url); let d = await res.json();
-    if(d.AbstractText) return d.AbstractText;
-    if(d.RelatedTopics && d.RelatedTopics[0] && d.RelatedTopics[0].Text) return d.RelatedTopics[0].Text;
-  }catch(e){} return null;
-}
-// 🔴 LIVE EYE - ChatGPT CANT DO THIS
-async function layerLIVE(k){
-  try{
-    // DuckDuckGo LIVE + Pollinations LIVE Reasoning
-    let ddg = await layer2_CrossCheck(k + " today live");
-    let polli = await fetch(`https://text.pollinations.ai/What is the latest live update about ${encodeURIComponent(k)} today? Give live news, score, price if any. If no live data, say what is latest.`).then(r=>r.text());
-    let out = `<b>🔴 LIVE UPDATE - ${k.toUpperCase()}</b><br><br>`;
-    if(ddg) out += ddg.substring(0,500) + "<br><br>";
-    if(polli) out += `<b>ORVO LIVE Analysis:</b><br>` + polli.substring(0,700);
-    out += `<br><br><small>⚡ Source: LIVE DuckDuckGo + Pollinations • ChatGPT ke paas ye LIVE nahi hai</small>`;
-    return out;
-  }catch(e){ return null; }
-}
-async function layer3_Creative(k){
-  try{
-    let res = await fetch(`https://text.pollinations.ai/Explain in simple words, in detail: ${encodeURIComponent(k)}`);
-    let t = await res.text(); return t.substring(0,1200);
-  }catch(e){} return null;
-}
-
-function addMsg(text,type,source=""){
-  let chat=document.getElementById("chat");
-  let div=document.createElement("div"); div.className="msg "+type;
-  if(source) div.innerHTML=`<span class="source">${source}</span>${text}`; else div.innerText=text;
-  chat.appendChild(div); chat.scrollTop=chat.scrollHeight; return div;
-}
-
-async function sendMsg(){
-  let input=document.getElementById("userInput");
-  let q=input.value.trim(); if(!q) return;
-  let startTime = Date.now();
-  addMsg(q,"user"); input.value="";
-
-  let cacheKey = CURRENT_MODEL + ":" + q.toLowerCase();
-  if(ORVO_CACHE[cacheKey]){
-    addMsg(ORVO_CACHE[cacheKey] + `<br><span class="tag">⚡ CACHED • 0.01s • ${CURRENT_MODEL}</span>`, "bot", `ORVO ${CURRENT_MODEL} • MEMORY`);
-    return;
-  }
-
-  let self = getSelfAnswer(q);
-  if(self){ 
-    ORVO_CACHE[cacheKey]=self;
-    addMsg(self + `<br><span class="tag">0.01s • ${CURRENT_MODEL}</span>`, "bot", `ORVO ${CURRENT_MODEL} • CORE`);
-    return; 
-  }
-
-  let mode = detectMode(q);
-  let keyword = extractKeyword(q);
-
-  if(mode==="3D"){
-    let model = getFreeModel(keyword);
-    let imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent("realistic 3d render, ultra detailed, studio lighting, 8k, " + keyword)}?width=800&height=500&nologo=true&seed=${Date.now()}`;
-    let html = `Ho gaya bro! <b>${keyword}</b> ka <b>REAL 3D</b> ban gaya - <b>${CURRENT_MODEL}</b> ne banaya! ChatGPT ye nahi kar sakta! 👇<br>
-      <span class="tag">${CURRENT_MODEL} • REAL 3D • CHATGPT CANT</span><br>
-      <b>1. Realistic Render:</b><img class="real-img" src="${imgUrl}" onerror="this.style.display='none'"><br>
-      <b>2. Real 3D Model - Ungli se ghumao, Zoom karo:</b>
-      <model-viewer src="${model.url}" auto-rotate camera-controls ar shadow-intensity="1" alt="${keyword}"></model-viewer>`;
-    ORVO_CACHE[cacheKey]=html;
-    let secs = ((Date.now()-startTime)/1000).toFixed(1);
-    addMsg(html + `<br><span class="tag">${secs}s • ${CURRENT_MODEL}</span>`, "bot", `ORVO ${CURRENT_MODEL} • 3D BEAST`);
-  } else if(mode==="LIVE" || CURRENT_MODEL==='DRFT.2.0'){
-    // DRFT.2.0 ALWAYS TRIES LIVE FIRST - THIS IS ITS POWER
-    let typing = addMsg("🔴 ORVO LIVE EYE chal raha hai... LIVE Duniya se la raha hu... ChatGPT yahan fail hai...", "bot", `ORVO ${CURRENT_MODEL} • 🔴 LIVE`);
-    let ans = null;
-    if(CURRENT_MODEL==='DRFT.2.0'){
-      ans = await layerLIVE(keyword);
-      if(!ans) ans = await layer1_Core(keyword);
-    } else {
-      ans = await layer1_Core(keyword);
-      if(!ans) ans = await layer2_CrossCheck(keyword);
-      if(!ans) ans = await layer3_Creative(keyword);
-    }
-    if(!ans){ ans = "ORVO is not made for this kind of low potential question. Try a bigger question bro, DRFT.2.0 will destroy it."; }
-    ORVO_CACHE[cacheKey]=ans;
-    typing.remove();
-    let secs = ((Date.now()-startTime)/1000).toFixed(1);
-    addMsg(ans + `<br><span class="live-tag">🔴 LIVE • ${secs}s • ${CURRENT_MODEL} • CHATGPT CANT DO THIS</span>`, "bot", `ORVO ${CURRENT_MODEL} • 🔴 LIVE ANSWER`);
-  } else {
-    let typing = addMsg("ORVO DRFT soch raha hai...", "bot", `ORVO ${CURRENT_MODEL} • THINKING`);
-    let ans = null;
-    if(CURRENT_MODEL === 'DRFT.1'){ ans = await layer1_Core(keyword); }
-    else if(CURRENT_MODEL === 'DRFT.2'){ ans = await layer1_Core(keyword); if(!ans) ans = await layer2_CrossCheck(keyword); }
-    else { ans = await layer1_Core(keyword); if(!ans) ans = await layer2_CrossCheck(keyword); if(!ans) ans = await layer3_Creative(keyword); }
-    if(!ans){ ans = "ORVO is not made for this kind of low potential question."; }
-    ORVO_CACHE[cacheKey]=ans;
-    typing.remove();
-    let secs = ((Date.now()-startTime)/1000).toFixed(1);
-    addMsg(ans + `<br><span class="tag">⚡ ${secs}s • ${CURRENT_MODEL}</span>`, "bot", `ORVO ${CURRENT_MODEL} • ANSWER`);
-  }
-}
-function askChip(t){ document.getElementById("userInput").value=t; sendMsg(); }
-</script>
-</body>
-</html>
+document.getElementById('q').addEventListener('keypress',e=>{if(e.key==='Enter')go()});
+function mkImg(t){var box=am('<b>Poster - '+t.toUpperCase()+' 🔥</b><br>⏳ Generating...','b');
+fetch('https://backend.craiyon.com/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:t+', cinematic poster, 8K'})}).then(r=>r.json()).then(d=>{if(d.images&&d.images[0])box.innerHTML='<b>'+t.toUpperCase()+'</b><img class="im" src="data:image/jpeg;base64,'+d.images[0]+'">';else throw 0}).catch(()=>{
+var im=new Image();im.onload=()=>box.innerHTML='<b>'+t.toUpperCase()+'</b><img class="im" src="'+im.src+'">';im.onerror=()=>{var c=document.createElement('canvas');c.width=640;c.height=800;var x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,640,800);x.fillStyle='#00ff88';x.font='bold 60px Arial';x.textAlign='center';x.fillText('JORVAY',320,150);x.fillStyle='#fff';x.font='bold 28px Arial';x.fillText(t.toUpperCase().substring(0,24),320,300);x.fillStyle='#00ff88';x.fillText('POWERED BY META.AI',320,450);box.innerHTML='<b>'+t.toUpperCase()+' BACKUP</b><img class="im" src="'+c.toDataURL()+'">'};
+im.src='https://source.unsplash.com/1024x1280/?'+encodeURIComponent(t)})}
+function hf(w){if(w=='cog'){var f=document.getElementById('cf');f.style.display='block';f.src='https://huggingface.co/spaces/THUDM/CogVideoX-5B'}else{var f2=document.getElementById('anf');f2.style.display='block';f2.src='https://huggingface.co/spaces/guoyww/AnimateDiff'}}
+async function cog(){var p=document.getElementById('ct').value.trim()||'Black sports car drifting, fire smoke, cinematic';var st=document.getElementById('cs'),v=document.getElementById('cv');st.innerText='🎬 CogVideo try ho raha hai... 60-120 sec lagega...';
+try{if(window.gradioClient){var cl=await window.gradioClient.Client.connect('THUDM/CogVideoX-5B');st.innerText='🎬 Connected! Generating...';var r=await cl.predict('/generate',{prompt:p});var u=r.data&&r.data[0]&&(r.data[0].url||r.data[0]);if(u){v.src=u;v.style.display='block';st.innerText='✅ CogVideo Ready!';return}}throw 0}catch(e){st.innerText='⚠️ Space busy hai. Space khol diya + Instant backup...';hf('cog');document.getElementById('ft').value=p;setTimeout(()=>{ot('ft',document.querySelectorAll('#tb button')[3]);fast()},600)}}
+document.getElementById('af').addEventListener('change',e=>{var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=ev=>{var im=document.getElementById('ap');im.src=ev.target.result;im.style.display='block';document.getElementById('as').innerText='✅ Photo loaded! Ab ANIMATEDIFF dabao'};r.readAsDataURL(f)});
+function anim(){var pr=document.getElementById('at').value.trim()||'Cinematic motion';var im=document.getElementById('ap'),st=document.getElementById('as');if(!im.src){st.innerText='⚠️ Pehle photo upload karo!';hf('anim');return}st.innerText='✨ Photo ko animate kar raha hu... 5 sec...';var cv=document.getElementById('ac');cv.style.display='block';var ctx=cv.getContext('2d');var base=new Image();base.src=im.src;base.onload=()=>{var s=cv.captureStream(30),ch=[];var rec;try{rec=new MediaRecorder(s,{mimeType:'video/webm'})}catch(e){rec=new MediaRecorder(s)}rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};rec.onstop=()=>{var v=document.getElementById('av');v.src=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));v.style.display='block';st.innerText='✅ AnimateDiff Ready!'};rec.start();var s0=Date.now();(function d(){var t=(Date.now()-s0)/1000;var z=1+Math.sin(t*2)*0.08,dx=Math.sin(t*1.2)*12,dy=Math.cos(t*1.5)*8;ctx.fillStyle='#000';ctx.fillRect(0,0,640,360);var w=640*z,h=360*z;ctx.drawImage(base,(640-w)/2+dx,(360-h)/2+dy,w,h);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,640,360);ctx.fillStyle='#fff';ctx.font='bold 20px Arial';ctx.textAlign='center';ctx.fillText(pr.substring(0,38),320,330);ctx.fillStyle='#00ff88';ctx.font='bold 13px Arial';ctx.fillText('ANIMATEDIFF • JORVAY • META.AI',320,30);if(t<5)requestAnimationFrame(d);else rec.stop()})()}}
+var fb=null;function fast(){var txt=document.getElementById('ft').value.trim()||'JORVAY - ORIGINAL VISION';var cv=document.getElementById('fc');cv.style.display='block';var ctx=cv.getContext('2d'),v=document.getElementById('fv');document.getElementById('fs').innerText='⚡ Recording 5 sec...';var s=cv.captureStream(30),ch=[];var rec;try{rec=new MediaRecorder(s,{mimeType:'video/webm'})}catch(e){rec=new MediaRecorder(s)}rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};rec.onstop=()=>{fb=new Blob(ch,{type:'video/webm'});v.src=URL.createObjectURL(fb);v.style.display='block';document.getElementById('fdl').style.display='inline-block';document.getElementById('fs').innerText='✅ Instant Video Ready!'};rec.start();var s0=Date.now();(function dr(){var t=(Date.now()-s0)/1000;var g=ctx.createLinearGradient(0,0,640,360);g.addColorStop(0,'#050505');g.addColorStop(1,'#003322');ctx.fillStyle=g;ctx.fillRect(0,0,640,360);ctx.fillStyle='#00ff88';ctx.font='bold 52px Arial';ctx.textAlign='center';ctx.fillText('JORVAY',320,110+Math.sin(t*3)*8);ctx.fillStyle='#fff';ctx.font='bold 26px Arial';ctx.fillText(txt.substring(0,38),320,180);ctx.fillStyle='#00ff88';ctx.font='16px Arial';ctx.fillText('POWERED BY META.AI',320,230);for(var i=0;i<18;i++){var x=((i*97+t*180)%700)-20;ctx.fillStyle='rgba(0,255,136,.7)';ctx.beginPath();ctx.arc(x,260+Math.sin(i+t*5)*15,4,0,6.28);ctx.fill()}ctx.fillStyle='#fff';ctx.font='bold 16px Arial';ctx.fillText('DRFT.4.I • 7ZYRON',320,320);if(t<5)requestAnimationFrame(dr);else rec.stop()})()}
+function df(){if(!fb)return;var a=document.createElement('a');a.href=URL.createObjectURL(fb);a.download='JORVAY-Video.webm';a.click()}
+</script></body></html>
